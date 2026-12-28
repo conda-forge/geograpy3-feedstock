@@ -1,36 +1,42 @@
 {% set name = "geograpy3" %}
-{% set version = "0.2.7" %}
+{% set version = "0.3.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/geograpy3-{{ version }}.tar.gz
-  sha256: 9fed9fd8e1cf3757d5d696cdf2670241e61dc03731b4de7c2c053b98b0c5954c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/geograpy3-{{ version }}.tar.gz
+  sha256: f199f5965451c7ce3fc61dd58daf4623d2a695cbcc36c594b01991096a8c373d
 
 build:
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
   noarch: python
+  entry_points:
+    - geograpy = geograpy.locator:main
+    - geograpy-nltk = geograpy.extraction:main
 
 requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools
+    - hatchling
   run:
-    - geopy
-    - jellyfish
-    - newspaper3k
-    - nltk
-    - numpy
-    - osmpythontools
-    - pandas
-    - pylodstorage >=0.4.7
     - python >={{ python_min }}
-    - scikit-learn
-    - sphinx_rtd_theme
+    - geopy >=2.4.1
+    - jellyfish >=1.0.3
+    - lxml
+    - lxml-html-clean
+    - newspaper4k >=0.9.3.1
+    - nltk >=3.9.1
+    - numpy >=1.26.4
+    - osmpythontools >=0.3.5
+    - pandas >=2.1.5
+    - pylodentitymanager >=0.17.0
+    - pylodstorage >=0.17.5
+    - scikit-learn >=1.4.1
+    - sphinx_rtd_theme >=2.0.0
 
 test:
   imports:
